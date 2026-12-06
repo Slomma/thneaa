@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زفاف حسن وإسلام ❤️</title><style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial;
+  text-align: center;
+  background: linear-gradient(135deg,#4b173d,#a34d72,#e9b7a7);
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(255,255,255,.13);
+  border: 2px solid #f6d58b;
+  border-radius: 25px;
+  padding: 35px 20px;
+  width: 100%;
+  max-width: 550px;
+  box-shadow: 0 0 35px rgba(255,215,150,.3);
+  backdrop-filter: blur(8px);
+}
+
+.crown {
+  font-size: 55px;
+}
+
+h1 {
+  color: #ffe5a0;
+  font-size: 30px;
+}
+
+.names {
+  font-size: 38px;
+  color: #fff1c5;
+  margin: 25px 0;
+}
+
+.message {
+  font-size: 20px;
+  line-height: 2;
+}
+
+.date {
+  color: #ffe5a0;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+button {
+  background: #f4d18b;
+  color: #55203f;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 15px 5px;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  margin-top: 25px;
+  color: #ffe5a0;
+}
+</style></head><body><div class="container">
+  <div class="card"><div class="crown">👑</div>
+
+<h1>أجمل ليلة في العمر</h1>
+
+<p class="message">
+  بكل الحب والفرح نحتفل بمناسبة زفاف
+</p>
+
+<div class="names">
+  حسن ❤️ إسلام
+</div>
+
+<p class="message">
+  بارك الله لكما وبارك عليكما
+  وجمع بينكما في خير.
+  <br>
+  ألف مبروك للعروسين
+  <br>
+  ونسأل الله لكما حياة مليئة بالسعادة والمودة والرحمة.
+</p>
+
+<div class="date">
+  💍 ليلة العمر 💍
+</div>
+
+<button onclick="sharePage()">
+  مشاركة التهنئة ❤️
+</button>
+
+<footer>
+  صُنعت بكل الحب ❤️
+</footer>
+
+  </div>
+</div><script>
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","💖","✨","🌹"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*25) + "px";
+  heart.style.animationDuration = (4 + Math.random()*5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 400);
+
+function sharePage() {
+  const text = "💍 ألف مبروك حسن وإسلام ❤️ بارك الله لكما وبارك عليكما وجمع بينكما في خير.";
+  const url = window.location.href;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "زفاف حسن وإسلام",
+      text: text,
+      url: url
+    });
+  } else {
+    window.open(
+      "https://wa.me/?text=" + encodeURIComponent(text + " " + url),
+      "_blank"
+    );
+  }
+}
+</script></body>
+</html>
